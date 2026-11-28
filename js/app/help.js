@@ -36,7 +36,7 @@ export function initHelp() {
         <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`).join("")}
       </section>`).join("")}</div>
     <p class="help-foot">数字はすべて公開データから。出典は右上の本のボタン（説明）に。アドレスバーのリンクは、いま見ている場所をそのまま開く。
-      Andrej Karpathy の <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noopener">usaciv</a>（MIT）を下敷きにした日本版。</p>`;
+      Andrej Karpathy の <a href="https://karpathy.ai/usaciv/" target="_blank" rel="noopener">usaciv</a>（MIT）を紹介するために、Dotty が作った日本版。元の作者のものではない。</p>`;
 
   const close = () => {
     if (modal.hidden) return;

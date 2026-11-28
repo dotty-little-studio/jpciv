@@ -25,7 +25,7 @@ export const IMG_H = 900;
 export const CAPTION_H = 118;
 const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
 const SANS = '-apple-system, "Segoe UI", system-ui, sans-serif';
-const CREDIT = "公開データ: e-Stat・国土地理院・NOAA · usaciv（Karpathy）の日本版";
+const CREDIT = "公開データ: e-Stat・国土地理院・NOAA · usaciv（Karpathy）を紹介するために作った日本版";
 
 async function copyText(text) {
   try {

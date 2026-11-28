@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>jpciv — 日本を戦略ゲームの地図に</title>
-  <meta name="description" content="日本の市区町村を戦略ゲーム風の六角形の地図にしたもの。全国と比べてどの仕事の人が多いかで、町に称号がつく。数字は e-Stat の国勢調査と経済センサス。">
+  <title>jpciv — usaciv を紹介するために作った日本版</title>
+  <meta name="description" content="Karpathy の usaciv を紹介するために、Dotty が作った日本版。日本の市区町村を戦略ゲーム風の六角形の地図にしたもの。全国と比べてどの仕事の人が多いかで、町に称号がつく。数字は e-Stat の国勢調査と経済センサス。">
   <meta name="theme-color" content="#131e2a">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%232a4d8f'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
   <!-- Social cards. Crawlers need absolute URLs: if you host your own copy, change https://dotty-little-studio.github.io/jpciv/ to its address
@@ -12,16 +12,16 @@
   <link rel="canonical" href="https://dotty-little-studio.github.io/jpciv/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="jpciv">
-  <meta property="og:title" content="jpciv — 日本を戦略ゲームの地図に">
-  <meta property="og:description" content="市区町村ごとに、働く人の偏りから「自動車の町」「遊園地の町」などの称号がつく。e-Stat・国土地理院・NOAA の公開データから。Andrej Karpathy の usaciv（MIT）を下敷きにした日本版。">
+  <meta property="og:title" content="jpciv — usaciv を紹介するために作った日本版">
+  <meta property="og:description" content="市区町村ごとに、働く人の偏りから「自動車の町」「遊園地の町」などの称号がつく。e-Stat・国土地理院・NOAA の公開データから。Andrej Karpathy の usaciv（MIT）を紹介するために、Dotty が作った日本版。">
   <meta property="og:url" content="https://dotty-little-studio.github.io/jpciv/">
   <meta property="og:image" content="https://dotty-little-studio.github.io/jpciv/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="戦略ゲーム風の六角形の日本地図と、称号のついた町の旗">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="jpciv — 日本を戦略ゲームの地図に">
-  <meta name="twitter:description" content="市区町村ごとに、働く人の偏りから称号がつく日本の地図。">
+  <meta name="twitter:title" content="jpciv — usaciv を紹介するために作った日本版">
+  <meta name="twitter:description" content="市区町村ごとに、働く人の偏りから称号がつく日本の地図。usaciv を紹介するために作った日本版。">
   <meta name="twitter:image" content="https://dotty-little-studio.github.io/jpciv/og-image.png">
   <meta name="twitter:image:alt" content="戦略ゲーム風の六角形の日本地図と、称号のついた町の旗">
   <link rel="stylesheet" href="css/style.css">
@@ -84,5 +84,14 @@
 
   <div id="loading">Surveying the land…</div>
   <script type="module" src="js/main.js"></script>
+  <!-- Japan version: always-visible note that this is not the original author's release -->
+  <div id="unofficial-note">usaciv（Andrej Karpathy）を紹介するために Dotty が作った日本版</div>
+  <style>
+    #unofficial-note { position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 5;
+      padding: 2px 10px; border-radius: 10px; background: rgba(10, 18, 28, 0.72); color: #d8cdb0;
+      font: 500 11px/1.5 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; white-space: nowrap; pointer-events: none; }
+    body.cv-on #unofficial-note { display: none; }
+    @media (max-width: 760px) { #unofficial-note { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 54px); font-size: 10.5px; } }
+  </style>
 </body>
 </html>
