@@ -56,8 +56,8 @@ export async function install(app) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "cv-open";
-    b.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("layers", "▦", { size: 15 })}</span><span>Open City View</span><span class="cv-open-go" aria-hidden="true">›</span>`;
-    b.title = `Open ${city.name} in the City View: its metro on the map, citizens, economy, workforce, resources and peers`;
+    b.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("layers", "▦", { size: 15 })}</span><span>町の画面を開く（称号）</span><span class="cv-open-go" aria-hidden="true">›</span>`;
+    b.title = `${city.name}の称号と、働く人の内訳を見る`;
     b.onclick = () => openCityView(city);
     head.appendChild(b);
     addDistrictsLink(panel, city);
@@ -66,11 +66,11 @@ export async function install(app) {
   // The quick panel's industry list (ACS C24030: where residents work) is not the City View's Districts (BLS QCEW:
   // industries concentrated in the metro's own jobs). A line under it says so and opens the Districts tab.
   function addDistrictsLink(panel, city) {
-    const sec = [...panel.querySelectorAll(".cp-section")].find((s) => /where (people|residents) work/i.test(s.querySelector("h3")?.textContent || ""));
+    const sec = [...panel.querySelectorAll(".cp-section")].find((s) => /where (people|residents) work|働く人の多い産業/i.test(s.querySelector("h3")?.textContent || ""));
     if (!sec || sec.querySelector(".cv-plink")) return;
     const p = document.createElement("p");
     p.className = "cv-plink";
-    p.innerHTML = `These are residents' industries (ACS). The metro's specialised districts, from jobs counted at employers (BLS QCEW), are in the City View. <button type="button">Districts ›</button>`;
+    p.innerHTML = `町の称号と、全国と比べて偏りの大きい産業は、町の画面にある。 <button type="button">称号を見る ›</button>`;
     p.querySelector("button").onclick = () => openCityView(city, { section: "districts" });
     sec.appendChild(p);
   }
@@ -443,6 +443,22 @@ export async function install(app) {
       if (app.mode === MODE && cv.dock && !app.isMobile()) app.ui.dock("right", { width: dockWidth(), label: `City View: ${cv.city?.name || ""}` });
     }, 150);
   });
+
+  // Japan version: a #city=<id>&view=city link can be read before the city is selected (the "view" key is then
+  // dropped), so remember it at install time and open the City View once the city is known.
+  {
+    const h = window.__startHash || location.hash;
+    const id = /(?:^#|&)city=([^&]+)/.exec(h)?.[1];
+    if (id && /(?:^#|&)view=city(?:&|$)/.test(h)) {
+      const tryOpen = (n) => {
+        if (app.mode === MODE) return;
+        const city = app.cityById.get(decodeURIComponent(id));
+        if (city) app.setMode(MODE, { id: city.id });
+        else if (n > 0) setTimeout(() => tryOpen(n - 1), 100);
+      };
+      setTimeout(() => tryOpen(50), 0);
+    }
+  }
 
   // If the quick panel is already showing a city (a #city= link opened before we installed), add the button.
   if (app.state.selectedCity && app.panels.element && !app.panels.element.hidden && app.panels.element.dataset.kind === "city") {

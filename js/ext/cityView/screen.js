@@ -321,9 +321,8 @@ function compare(m) {
 
 function footer(m) {
   const nat = m.nation;
-  return `<div class="cv-foot">Sources: ${esc(nat.vintage)}${nat.gdp_vintage ? `; GDP: ${esc(nat.gdp_vintage)}` : ""}; Census population
-    estimates; ACS 5-year county estimates; EIA, MSHA and USGS sites. Ranks are among all ${m.cityList.length} metro and micro areas on the map.
-    <a href="#" data-pedia>Almanac ›</a></div>`;
+  return `<div class="cv-foot">出典: 令和2年国勢調査、令和3年経済センサス‐活動調査（e-Stat）。順位は地図上の ${m.cityList.length} 市区町村の中での順。
+    <a href="#" data-pedia>説明 ›</a></div>`;
 }
 
 /**
@@ -383,7 +382,7 @@ export function render(el, m, h) {
     el.querySelectorAll("[data-set]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     cmp.innerHTML = compareTable(m, b.dataset.set);
   }));
-  cmp.addEventListener("click", (e) => {
+  cmp?.addEventListener("click", (e) => { // Japan version: the compare section may be left out
     const b = e.target.closest("[data-peer]");
     if (b) h.onPeer(b.dataset.peer);
   });
@@ -408,7 +407,7 @@ export function render(el, m, h) {
 
   // Citizens and districts arrive with their files (each loaded once, on demand).
   const czHost = el.querySelector("[data-citizens]");
-  Promise.resolve(h.loadData?.("citizens")).then((data) => {
+  if (czHost) Promise.resolve(h.loadData?.("citizens")).then((data) => {
     if (!czHost.isConnected) return;
     czHost.innerHTML = citizensHtml(m, data ?? null);
     mountCitizens(czHost, m, data);
@@ -424,7 +423,7 @@ export function render(el, m, h) {
 
   // Member counties arrive with counties.json (loaded once, on demand).
   const host = el.querySelector("[data-counties]");
-  Promise.resolve(h.loadCounties()).then((data) => {
+  if (host) Promise.resolve(h.loadCounties()).then((data) => {
     if (host.isConnected) host.innerHTML = countiesTable(m, data);
   }, () => { if (host.isConnected) host.innerHTML = `<p class="muted cv-note">County table not available.</p>`; });
 }

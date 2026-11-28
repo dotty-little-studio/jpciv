@@ -173,8 +173,8 @@ function topTable(row, ddata) {
 
 /** The Districts section body. ddata: districts.json (undefined while loading, null when missing). */
 export function districtsHtml(m, ddata, mil) {
-  if (ddata === undefined) return `<p class="muted cv-note">Loading districts…</p>`;
-  if (!ddata) return `<p class="muted cv-note">District data is not available.</p>`;
+  if (ddata === undefined) return `<p class="muted cv-note">称号を読み込み中…</p>`;
+  if (!ddata) return `<p class="muted cv-note">称号のデータを読み込めなかった。</p>`;
   const id = m.city.id;
   const row = ddata.cities?.[id] || null;
   const list = cityDistricts(ddata, mil, id);
